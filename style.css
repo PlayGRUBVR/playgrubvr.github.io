@@ -1,0 +1,129 @@
+/* GRUB website. Everything looks like the factory in the game: concrete, tiles, enamel signs, hazard tape. */
+:root {
+  --ink: #17191d;
+  --steel: #2a2e35;
+  --bone: #f4f2ec;
+  --concrete: #b9b7b1;
+  --blood: #a31216;
+  --plate: #8a1115;
+  --tape: #e3ad1c;
+  --hazard: repeating-linear-gradient(-45deg, var(--tape) 0 14px, #17191d 14px 28px);
+  --side: clamp(16px, 4.5vw, 72px);
+  --font: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+  --signs: Bahnschrift, "Roboto Condensed", "Arial Narrow", Impact, sans-serif;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 58px; background: var(--ink); -webkit-text-size-adjust: 100%; }
+body { margin: 0; overflow-x: clip; color: var(--ink); font: 400 1.0625rem/1.55 var(--font); }
+h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--tape); outline-offset: 3px; }
+.wrap { max-width: 1320px; margin: 0 auto; padding: 0 var(--side); }
+
+/* stencil letters: site.js swaps the text for the game's own letters */
+.s { font-family: var(--signs); font-weight: 700; line-height: 1.22; text-transform: uppercase; }
+.s .w { display: inline-block; white-space: nowrap; vertical-align: top; }
+.s i { display: inline-block; vertical-align: top; height: 1.105em; background: currentColor; -webkit-mask: var(--letters) no-repeat; mask: var(--letters) no-repeat; -webkit-mask-size: 9.75em; mask-size: 9.75em; }
+h2.s { font-size: clamp(1.9rem, 4.6vw, 3.5rem); }
+
+/* menu */
+.bar { position: sticky; z-index: 5; top: 0; display: flex; align-items: center; gap: 4px 26px; min-height: 58px; padding: 0 var(--side); background: var(--ink); color: var(--bone); }
+.bar a:not(.plate) { padding: 14px 0; font-weight: 600; text-decoration: none; }
+.bar a:not(.plate):hover { color: var(--tape); }
+.bar .plate { margin-left: auto; }
+.skip { position: fixed; z-index: 9; top: -90px; left: 12px; padding: 14px 18px; background: var(--tape); color: var(--ink); }
+.skip:focus { top: 8px; }
+
+/* red buttons with hazard ends, like the ones in the game */
+.plate { position: relative; display: inline-block; padding: 8px 32px; border: 3px solid #3b4048; background: linear-gradient(90deg, #0000 14px, var(--plate) 14px calc(100% - 14px), #0000 calc(100% - 14px)), var(--hazard); color: #fff; font-weight: 700; text-decoration: none; }
+.plate:hover { background: linear-gradient(90deg, #0000 14px, #b5191e 14px calc(100% - 14px), #0000 calc(100% - 14px)), var(--hazard); }
+.plate:active { transform: translateY(2px); }
+.plate.big { padding: 15px 42px; border-width: 4px; font-size: 1.1875rem; }
+
+/* top picture */
+.top { background: #000; border-bottom: 18px solid; border-image: var(--hazard) 18; }
+.top img { width: 100%; height: min(calc(100svh - 76px), 56.25vw); object-fit: cover; object-position: 50% 78%; }
+
+/* concrete wall with the red rail and tiles at the bottom */
+.wall { position: relative; background: var(--concrete) url(images/concrete.webp) 0 0 / 620px; }
+.wall::after { content: ""; position: absolute; inset: auto 0 0; height: 150px; border-top: 12px solid var(--blood); background: url(images/tile-pale.webp) 0 0 / 400px; box-shadow: 0 -3px 0 #0004; }
+.wall > .wrap { position: relative; z-index: 1; }
+
+.start .wrap { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: end; gap: 24px 48px; padding-top: 72px; }
+.start .wrap > div { padding-bottom: 214px; }
+.start p { max-width: 35em; margin-top: 22px; font-size: 1.1875rem; }
+.start .row { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; margin-top: 30px; }
+.start .row p { margin: 0; font-size: 1.0625rem; }
+.monkey { width: 100%; margin-bottom: 26px; filter: drop-shadow(0 20px 14px #0006); }
+
+/* the meat line */
+.line { padding: 64px 0 76px; background: #4a8f78 url(images/tile-green.webp) 0 0 / 420px; }
+.line .head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+.line h2 { padding: 12px 22px 10px; border: 5px solid var(--steel); background: var(--ink); color: var(--bone); }
+.arrows { display: flex; gap: 10px; }
+.arrows button { width: 54px; height: 54px; border: 4px solid #3b4048; background: var(--plate); color: #fff; font: 700 2rem/1 var(--font); cursor: pointer; }
+.arrows button:hover { background: #b5191e; }
+.arrows button:disabled { background: #4b4f56; color: #a9adb3; cursor: default; }
+.hooks { display: flex; margin-top: 34px; padding: 0 var(--side) 14px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 0 var(--side); list-style: none; scrollbar-color: var(--ink) #0003; background: linear-gradient(#0d0f12, #6d747e 35%, #30353c 75%, #0d0f12) 0 10px / 100% 20px repeat-x; }
+.hooks li { position: relative; flex: 0 0 clamp(262px, 27vw, 372px); display: flex; flex-direction: column; padding: 96px 12px 0; scroll-snap-align: start; }
+.hooks li::before { content: ""; position: absolute; z-index: 0; top: 4px; left: 50%; width: 46px; height: 164px; margin-left: -23px; background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 164'%3E%3Crect x='12' width='22' height='32' rx='4' fill='%2317191d'/%3E%3Cpath d='M23 30v74c0 0-17 6-17 24a17 17 0 0 0 34 0' fill='none' stroke='%2317191d' stroke-width='11' stroke-linecap='round'/%3E%3Cpath d='M23 30v74c0 0-17 6-17 24a17 17 0 0 0 34 0' fill='none' stroke='%23a4abb5' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E"); }
+.hooks img { position: relative; width: 100%; transform-origin: 50% -30%; filter: drop-shadow(10px 14px 0 #0b2b2147); }
+.hooks li:hover img { animation: sway 1.8s ease-in-out infinite; }
+@keyframes sway { 25% { transform: rotate(2.2deg); } 75% { transform: rotate(-2.2deg); } }
+.hooks li > div { position: relative; flex: 1; margin-top: 10px; padding: 16px 18px 18px; border: 4px solid var(--steel); background: var(--ink); color: #d9d7d0; }
+.hooks h3 { margin-bottom: 6px; color: var(--bone); font-size: 1.5rem; }
+.hooks b { color: #ffb09f; }
+
+/* doors that roll up when you get close, like in the lobby */
+.doors .wrap { padding-top: 72px; padding-bottom: 214px; }
+.set { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px clamp(16px, 2.4vw, 34px); margin-top: 38px; }
+.set article { display: grid; grid-template-rows: auto auto 1fr; }
+.set h3 { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; column-gap: .4em; min-height: 58px; margin: 0 8px; padding: 9px 8px 7px; background: #0b0c0e; border: 5px solid var(--steel); color: var(--sign); font-size: clamp(1.15rem, 1.75vw, 1.5rem); text-align: center; }
+.door { position: relative; aspect-ratio: 3 / 4; margin-top: 12px; overflow: hidden; border: 16px solid; border-image: var(--hazard) 16; border-bottom: 0; background: #000; }
+.door img { width: 100%; height: 100%; object-fit: cover; }
+.door::after { content: ""; position: absolute; inset: 0; border-bottom: 14px solid #0f1114; background: repeating-linear-gradient(#7b828b 0 3px, #5b626b 3px 25px, #33383f 25px 30px); transform: translateY(-93%); transition: transform 1.1s cubic-bezier(.5, 0, .3, 1); }
+.door.shut::after { transform: none; }
+.set p { padding: 14px 16px 16px; background: var(--bone); border-top: 8px solid var(--steel); }
+
+/* the lobby computer */
+.desk { padding: 76px 0 84px; background: #a8946a url(images/tile-cream.webp) 0 0 / 420px; }
+.screen { padding: clamp(24px, 4vw, 52px); border: solid var(--steel); border-width: 20px 24px 28px; outline: 4px solid var(--ink); background: #050806; color: #a8f3c0; }
+.screen dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 48px; margin-top: 32px; }
+.screen dt { font-size: 1.45rem; color: #66ff99; }
+.screen dd { margin-top: 4px; font-size: 1.125rem; }
+.keys { width: min(720px, 92%); margin: 0 auto; padding: 22px; background: #1f2228; text-align: center; }
+
+footer { padding: 44px 0; background: var(--ink); color: #c9c7c0; }
+footer .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 22px 44px; }
+footer img { width: 170px; }
+footer .wrap > div { flex: 1 1 320px; }
+footer p + p { margin-top: 10px; }
+footer a:hover { color: var(--tape); }
+
+/* privacy page */
+.paper { background: var(--concrete) url(images/concrete.webp) 0 0 / 620px; }
+.policy { max-width: 52rem; margin: 0 auto; padding: 40px clamp(20px, 6vw, 64px) 64px; border-top: 18px solid; border-image: var(--hazard) 18; background: var(--bone); }
+.policy h1 { font-size: clamp(1.9rem, 5vw, 3rem); margin-bottom: 14px; }
+.policy h2 { margin: 44px 0 12px; font: 700 1.5rem/1.25 var(--font); }
+.policy p, .policy ul, .policy ol { margin: 0 0 14px; }
+.policy ul, .policy ol { padding-left: 1.3em; }
+.policy li { margin-bottom: 7px; }
+.policy a { color: #8a1115; overflow-wrap: anywhere; }
+.policy dl { border-top: 2px solid var(--ink); }
+.policy dl div { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 4px 24px; padding: 14px 0; border-bottom: 1px solid #aaa69c; }
+.policy dt { font-weight: 700; }
+.policy dd p { margin: 0 0 4px; }
+
+@media (max-width: 1000px) { .set { grid-template-columns: repeat(2, minmax(0, 1fr)); } .set h3 { font-size: 1.4rem; } .door { aspect-ratio: 1; } }
+@media (max-width: 700px) {
+  .bar { gap: 4px 20px; } .bar .wide { display: none; }
+  .top img { height: auto; aspect-ratio: 1008 / 1300; max-height: calc(100svh - 76px); object-position: 50% 100%; }
+  .start .wrap { grid-template-columns: minmax(0, 1fr); padding-top: 48px; } .start .wrap > div { padding-bottom: 0; }
+  .monkey { margin-top: -10px; }
+  .line, .desk { padding-block: 48px 56px; } .doors .wrap { padding-top: 48px; padding-bottom: 196px; }
+  .screen { border-width: 12px 12px 18px; } .screen dl { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .plate.big { padding-inline: 32px; }
+}
+@media (max-width: 520px) { .set { grid-template-columns: minmax(0, 1fr); } .door { aspect-ratio: 5 / 4; } .policy dl div { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .door::after { transition: none; } .hooks li:hover img { animation: none; } }
