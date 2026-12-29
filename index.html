@@ -5,109 +5,155 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GRUB | Online VR horror game</title>
 <meta name="description" content="You're a monkey. Something in here is hungry. An online VR horror game for up to 10 players, coming soon to Meta Quest.">
-<meta name="theme-color" content="#17191d">
+<meta name="theme-color" content="#070606">
 <meta property="og:title" content="GRUB">
 <meta property="og:description" content="You're a monkey. Something in here is hungry. Online VR horror for up to 10 players.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://playgrubvr.github.io/images/share.jpg">
+<meta property="og:image" content="https://playgrubvr.github.io/images/share.jpg?v=5">
 <link rel="icon" href="images/icon.png">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
+<div class="room" aria-hidden="true"></div>
 <!-- The Discord invite runs out every month. It is on this page 3 times: search for discord.gg and change them all -->
 <a class="skip" href="#main">Skip the menu</a>
 
 <nav class="bar" aria-label="Main">
-  <a class="s" style="--sign:#ff8168" href="#monsters">Monsters</a>
-  <a class="s" style="--sign:#7df0dc" href="#doors">Modes</a>
-  <a class="s wide" style="--sign:#ffd978" href="#together">Play together</a>
-  <a class="s plate" href="https://discord.gg/NzTerGV7Q" rel="noopener">Discord</a>
+  <a class="home" href="#main"><img src="images/word.png" width="1000" height="395" alt="GRUB, top of the page"></a>
+  <button type="button" class="menu s" aria-expanded="false" aria-controls="links">Menu</button>
+  <div class="links" id="links">
+    <a class="s" href="#game">The game</a>
+    <a class="s" href="#monsters">Monsters</a>
+    <a class="s" href="#modes">Modes</a>
+    <a class="s" href="#pictures">Pictures</a>
+    <a class="s" href="#questions">Questions</a>
+    <a class="s paint" href="https://www.meta.com/experiences/grub/1537886992745124/" rel="noopener">Wishlist on Quest</a>
+  </div>
 </nav>
 
 <main id="main">
-  <header class="top">
-    <h1><picture>
-      <source media="(max-width: 700px)" srcset="images/top-phone.webp" width="1008" height="1440">
-      <img src="images/top.webp" width="2200" height="1238" alt="GRUB. An orange monkey points a flashlight into the dark while monsters stand behind it">
-    </picture></h1>
+  <header class="hero">
+    <picture>
+      <source media="(max-width: 760px)" srcset="images/hero-phone.jpg" width="1100" height="1100">
+      <img class="art" src="images/hero.jpg" width="2200" height="1238" alt="An orange monkey pushes off a monster with a round mouth full of teeth and jumps for a meat hook">
+    </picture>
+    <div class="say">
+      <h1><img src="images/word.png" width="1000" height="395" alt="GRUB"></h1>
+      <p class="sub">Online VR horror. You're a monkey, and something in here is hungry.</p>
+      <div class="row">
+        <a class="s paint" href="https://www.meta.com/experiences/grub/1537886992745124/" rel="noopener">Wishlist on Quest</a>
+        <a class="s paint dark" href="https://discord.gg/NzTerGV7Q" rel="noopener">Join the Discord</a>
+      </div>
+    </div>
   </header>
 
-  <section class="wall start">
+  <section id="game">
     <div class="wrap">
-      <div>
-        <h2 class="s">You're a monkey. Something in here is hungry.</h2>
-        <p>GRUB is an online VR horror game for up to 10 players. You have no legs, only two long arms. Slap the floor to run, push off the walls to climb, and don't become the next delivery.</p>
-        <div class="row">
-          <a class="plate big" href="https://discord.gg/NzTerGV7Q" rel="noopener">Join the Discord</a>
-          <p><strong>Coming soon to Meta Quest.</strong><br>Ages 17 and up. Blood, gore and horror.</p>
+      <h2 class="s mid">No legs. Two long arms.</h2>
+      <div class="two">
+        <div class="words">
+          <h3 class="s">Move like a monkey</h3>
+          <p>Slap the floor to run. Push off the walls to climb. There's no stick to hold, so getting away is up to your own two arms.</p>
+          <h3 class="s">Stay off the menu</h3>
+          <p>Steal meat and feed the grinder without waking up whatever runs this place. If it grabs you, it can rip your arms off.</p>
+          <h3 class="s">Bring your friends</h3>
+          <p>Up to 10 players in a room, with voice. Type the same code as your friends for a private room, or leave it empty and play with anyone.</p>
+        </div>
+        <div class="shots">
+          <figure><img src="images/boiler.jpg" width="1600" height="900" loading="lazy" alt="Grub crawling through the boiler room"><figcaption>The factory, boiler room</figcaption></figure>
+          <figure><img src="images/cold.jpg" width="1600" height="900" loading="lazy" alt="A monster between hanging meat in a teal cold room"><figcaption>The school, cold room</figcaption></figure>
+          <figure><img src="images/office.jpg" width="1600" height="900" loading="lazy" alt="Blackout standing in a yellow office"><figcaption>The backrooms, lost office</figcaption></figure>
         </div>
       </div>
-      <img class="monkey" src="images/monkey.webp" width="800" height="800" alt="">
     </div>
   </section>
 
-  <section class="line" id="monsters">
+  <section class="rail" id="monsters">
     <div class="wrap head">
       <h2 class="s">Fresh on the hook</h2>
       <div class="arrows">
-        <button type="button" id="back" aria-label="Show the monsters before">&lsaquo;</button>
-        <button type="button" id="next" aria-label="Show more monsters">&rsaquo;</button>
+        <button type="button" id="back" aria-label="Show the monsters before"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3 7 12l10 9"/></svg></button>
+        <button type="button" id="next" aria-label="Show more monsters"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 3 9 9L7 21"/></svg></button>
       </div>
     </div>
     <ul class="hooks" id="hooks" tabindex="0" aria-label="The monsters">
-      <li><img src="images/grub.webp" width="540" height="630" alt="A pale crawling monster whose whole face is a round mouth of teeth"><div><h3 class="s">Grub</h3><p>Runs the factory. He's blind, so he hunts by sound, and your microphone is on.</p></div></li>
-      <li><img src="images/butcher.webp" width="540" height="630" alt="A bloody monkey monster with glowing eyes and a knife"><div><h3 class="s">The Butcher</h3><p>Being quiet won't help here. This one can see you, and he brought a knife.</p></div></li>
-      <li><img src="images/nailhead.webp" width="540" height="630" alt="A red monster with nails sticking out of his head"><div><h3 class="s">Nailhead</h3><p><b>Charge.</b> Launches himself wherever he looks. Don't be there.</p></div></li>
-      <li><img src="images/splitface.webp" width="540" height="630" alt="A thin monster with a head split open from top to bottom"><div><h3 class="s">Splitface</h3><p><b>Meat Hook.</b> Throws a chain and reels someone in.</p></div></li>
-      <li><img src="images/gulper.webp" width="540" height="630" alt="A wide toad-like monster with a mouth full of teeth"><div><h3 class="s">Gulper</h3><p><b>Sniff.</b> Smells everyone near him, even behind a wall.</p></div></li>
-      <li><img src="images/howler.webp" width="540" height="630" alt="A screaming monster with two horns on his back"><div><h3 class="s">Howler</h3><p><b>Siren.</b> One blast and everyone close to him is stuck.</p></div></li>
-      <li><img src="images/blackout.webp" width="540" height="630" alt="A tall monster with cables hanging off his head"><div><h3 class="s">Blackout</h3><p><b>Lights Out.</b> Kills the lights for everybody except himself.</p></div></li>
-      <li><img src="images/rotjaw.webp" width="540" height="630" alt="A monster with a bare skull, holding a bear trap"><div><h3 class="s">Rotjaw</h3><p><b>Bear Trap.</b> Leaves traps that hold you and give you away.</p></div></li>
-      <li><img src="images/mimic.webp" width="540" height="630" alt="A skinny rotting monkey with raw flesh where his face should be"><div><h3 class="s">The Mimic</h3><p><b>Wear Face.</b> Pulls off someone's face and puts it on. It rots, so look closely.</p></div></li>
+      <li><img src="images/grub.webp" width="540" height="630" loading="lazy" alt="A pale crawling monster whose whole face is a round mouth of teeth"><div><h3 class="s">Grub</h3><p>Runs the factory. He's blind, so he hunts by sound, and your microphone is on.</p></div></li>
+      <li><img src="images/butcher.webp" width="540" height="630" loading="lazy" alt="A bloody monkey monster with glowing eyes and a knife"><div><h3 class="s">The Butcher</h3><p>Being quiet won't help here. This one can see you, and he brought a knife.</p></div></li>
+      <li><img src="images/nailhead.webp" width="540" height="630" loading="lazy" alt="A red monster with nails sticking out of his head"><div><h3 class="s">Nailhead</h3><p>Launches himself wherever he looks. Don't be there.</p></div></li>
+      <li><img src="images/splitface.webp" width="540" height="630" loading="lazy" alt="A thin monster with a head split open from top to bottom"><div><h3 class="s">Splitface</h3><p>Throws a meat hook on a chain and reels someone in.</p></div></li>
+      <li><img src="images/gulper.webp" width="540" height="630" loading="lazy" alt="A wide toad-like monster with a mouth full of teeth"><div><h3 class="s">Gulper</h3><p>Smells everyone near him, even behind a wall.</p></div></li>
+      <li><img src="images/howler.webp" width="540" height="630" loading="lazy" alt="A screaming monster with two horns on his back"><div><h3 class="s">Howler</h3><p>One blast and everyone close to him is stuck.</p></div></li>
+      <li><img src="images/blackout.webp" width="540" height="630" loading="lazy" alt="A tall monster with cables hanging off his head"><div><h3 class="s">Blackout</h3><p>Kills the lights for everybody except himself.</p></div></li>
+      <li><img src="images/rotjaw.webp" width="540" height="630" loading="lazy" alt="A monster with a bare skull, holding a bear trap"><div><h3 class="s">Rotjaw</h3><p>Leaves traps that hold you and give you away.</p></div></li>
+      <li><img src="images/mimic.webp" width="540" height="630" loading="lazy" alt="A skinny rotting monkey with raw flesh where his face should be"><div><h3 class="s">The Mimic</h3><p>Pulls off someone's face and puts it on. It rots, so look closely.</p></div></li>
     </ul>
   </section>
 
-  <section class="wall doors" id="doors">
+  <section id="modes">
     <div class="wrap">
-      <h2 class="s">Four doors</h2>
+      <h2 class="s mid">Four doors</h2>
       <div class="set">
-        <article style="--sign:#f4f2ec">
-          <h3 class="s">Regular</h3>
-          <div class="door"><img src="images/factory.jpg" width="1600" height="900" alt="Grub in the dark factory" style="object-position:47% 50%"></div>
+        <article>
+          <div class="door"><img src="images/dock.jpg" width="1600" height="900" loading="lazy" alt="The Butcher in the loading dock" style="object-position:47% 50%">
+            <h3 class="s">Regular</h3></div>
           <p>Steal meat, feed the grinder, stay quiet. Grub listens and the Butcher looks.</p>
         </article>
-        <article style="--sign:#ff8168">
-          <h3 class="s">Be The Monster</h3>
-          <div class="door"><img src="images/school.jpg" width="1600" height="900" alt="Gulper reaching out in the school hallway" style="object-position:62% 50%"></div>
+        <article>
+          <div class="door"><img src="images/kitchen.jpg" width="1600" height="900" loading="lazy" alt="Gulper reaching out in the school kitchen" style="object-position:52% 50%">
+            <h3 class="s">Be The Monster</h3></div>
           <p>Hide, or do the hunting. Seven monsters, three maps, and Infection, 1 Monster, 2 Monsters or Shapeshift.</p>
         </article>
-        <article style="--sign:#7df0dc">
-          <h3 class="s">Don't Splash</h3>
-          <div class="door"><img src="images/dont-splash.jpg" width="1600" height="900" alt="The Maggot swimming between floating pallets"></div>
+        <article>
+          <div class="door"><img src="images/dont-splash.jpg" width="1600" height="900" loading="lazy" alt="The Maggot swimming between floating pallets" style="object-position:50% 50%">
+            <h3 class="s">Don't Splash</h3></div>
           <p>Seven rounds on sinking pallets while the brine rises. The Maggot swims underneath.</p>
         </article>
-        <article style="--sign:#ffd978">
-          <h3 class="s">Sandbox</h3>
-          <div class="door"><img src="images/sandbox.jpg" width="1600" height="900" alt="Three monkeys looking at a lit bundle of TNT"></div>
-          <p>TNT, bear traps, a PvP zone and monkeys to throw around. Practice as any monster.</p>
+        <article>
+          <div class="door"><img src="images/press.jpg" width="1600" height="900" loading="lazy" alt="A monkey sitting under a huge press" style="object-position:48% 50%">
+            <h3 class="s">Sandbox</h3></div>
+          <p>A saw, a press, a zapper, TNT, a PvP zone and monkeys to throw around.</p>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="desk" id="together">
+  <section id="pictures">
     <div class="wrap">
-      <div class="screen">
-        <h2 class="s">Bring your friends</h2>
-        <dl>
-          <div><dt class="s">Voice</dt><dd>Talk to everyone in your room. You can mute anybody from the lobby.</dd></div>
-          <div><dt class="s">Room code</dt><dd>Type the same code as your friends to get a private room, or leave it empty to play with anyone.</dd></div>
-          <div><dt class="s">Cans</dt><dd>Earn them by playing. Spend them in the shop on things to wear.</dd></div>
-          <div><dt class="s">Fur color</dt><dd>Pick your own, and everyone sees it. So does whatever is chasing you.</dd></div>
-        </dl>
+      <h2 class="s mid">Pictures</h2>
+      <div class="grid" id="grid">
+        <button type="button" class="big"><img src="images/poster.jpg" width="1600" height="900" loading="lazy" alt="GRUB poster: a monkey jumping for a meat hook above a mouth full of teeth"><span>The poster</span></button>
+        <button type="button"><img src="images/theatre.jpg" width="1600" height="900" loading="lazy" alt="Gulper on the school stage"><span>School theatre</span></button>
+        <button type="button"><img src="images/zapper.jpg" width="1600" height="900" loading="lazy" alt="A purple monkey between two zapper coils"><span>Sandbox zapper</span></button>
+        <button type="button"><img src="images/pools.jpg" width="1600" height="900" loading="lazy" alt="Blackout holding on to a tiled pillar"><span>Backrooms pools</span></button>
+        <button type="button"><img src="images/boiler.jpg" width="1600" height="900" loading="lazy" alt="Grub in the boiler room"><span>Factory boiler room</span></button>
+        <button type="button"><img src="images/cold.jpg" width="1600" height="900" loading="lazy" alt="Gulper between hanging meat"><span>School cold room</span></button>
+        <button type="button"><img src="images/saw.jpg" width="1600" height="900" loading="lazy" alt="A blue monkey sitting in front of a big saw"><span>Sandbox saw</span></button>
+        <button type="button"><img src="images/dock.jpg" width="1600" height="900" loading="lazy" alt="The Butcher next to a yellow container"><span>Factory loading dock</span></button>
+        <button type="button"><img src="images/office.jpg" width="1600" height="900" loading="lazy" alt="Blackout in a yellow office"><span>Backrooms lost office</span></button>
+        <button type="button"><img src="images/playroom.jpg" width="1600" height="900" loading="lazy" alt="Monkeys hanging out in the lobby playroom"><span>Lobby playroom</span></button>
       </div>
-      <div class="keys">
-        <a class="plate big" href="https://discord.gg/NzTerGV7Q" rel="noopener">Find people on Discord</a>
+    </div>
+  </section>
+
+  <section id="questions">
+    <div class="wrap">
+      <h2 class="s mid">Questions</h2>
+      <dl class="ask">
+        <div><dt class="s">What can I play it on?</dt><dd>Meta Quest.</dd></div>
+        <div><dt class="s">When does it come out?</dt><dd>We haven't said yet. Wishlist it on Quest or join the Discord and you'll hear about it.</dd></div>
+        <div><dt class="s">How many people can play?</dt><dd>Up to 10 in a room. Share a room code to keep it to your friends.</dd></div>
+        <div><dt class="s">Can the monsters really hear me?</dt><dd>Yes. Grub is blind and hunts by sound, and that includes your voice. We don't record or save it.</dd></div>
+        <div><dt class="s">How bloody is it?</dt><dd>Very. Arms, heads and faces come off. It's for ages 17 and up.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="end">
+    <div class="wrap">
+      <h2 class="s mid">Dinner's coming</h2>
+      <div class="row">
+        <a class="s paint" href="https://www.meta.com/experiences/grub/1537886992745124/" rel="noopener">Wishlist on Quest</a>
+        <a class="s paint dark" href="https://discord.gg/NzTerGV7Q" rel="noopener">Join the Discord</a>
       </div>
     </div>
   </section>
@@ -115,15 +161,19 @@
 
 <footer>
   <div class="wrap">
-    <img src="images/logo.png" width="600" height="283" alt="">
-    <div>
-      <p>Made by PCGames (Pretty Cool Games). GRUB is an independent game and isn't affiliated with Meta. It's still being made, so things can change.</p>
-      <p><a href="privacy.html">Privacy policy</a></p>
-    </div>
+    <img src="images/word.png" width="1000" height="395" alt="">
+    <p>Made by PCGames (Pretty Cool Games). GRUB is an independent game and isn't affiliated with Meta. It's still being made, so things can change.</p>
+    <p class="foot"><a href="privacy.html">Privacy policy</a> <a href="https://discord.gg/NzTerGV7Q" rel="noopener">Discord</a></p>
   </div>
 </footer>
 
-<script src="stencil.js"></script>
-<script src="site.js?v=2"></script>
+<dialog id="view" aria-label="Picture">
+  <img alt="">
+  <p></p>
+  <div><button type="button" class="s paint dark" data-go="-1">Back</button><button type="button" class="s paint dark" data-go="1">Next</button><button type="button" class="s paint dark" data-go="0">Close</button></div>
+</dialog>
+
+<script src="letters.js?v=5"></script>
+<script src="site.js?v=5"></script>
 </body>
 </html>
