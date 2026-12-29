@@ -96,7 +96,7 @@ figcaption { margin: 4px 0 0 14px; font-size: 1rem; }
 .hooks li > div { position: relative; margin-top: 6px; padding: 0 8px; text-shadow: 0 1px 8px #000; }
 
 /* in the dark: black page, the mouse is the flashlight (site.js) */
-.dark { height: 180vh; height: 180lvh; padding: 0; background: linear-gradient(#03020100, #030201 14% 86%, #03020100); }
+#dark { height: 180vh; height: 180lvh; padding: 0; background: linear-gradient(#03020100, #030201 14% 86%, #03020100); }
 .stay { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; container-type: size; }
 .scene { position: absolute; top: 50%; left: 50%; width: max(100cqw, 177.8cqh); aspect-ratio: 16 / 9; opacity: .5; transform: translate(-50%, -50%); -webkit-mask: linear-gradient(#0000, #000 12% 88%, #0000); mask: linear-gradient(#0000, #000 12% 88%, #0000); }
 .cut .scene { opacity: 0; }
