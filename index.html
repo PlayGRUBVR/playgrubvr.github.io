@@ -9,9 +9,9 @@
 <meta property="og:title" content="GRUB">
 <meta property="og:description" content="You're a monkey. Something in here is hungry. Online VR horror for up to 10 players.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://playgrubvr.github.io/images/share.jpg?v=5">
+<meta property="og:image" content="https://playgrubvr.github.io/images/share.jpg?v=6">
 <link rel="icon" href="images/icon.png">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <div class="room" aria-hidden="true"></div>
@@ -55,14 +55,14 @@
           <h3 class="s">Move like a monkey</h3>
           <p>Slap the floor to run. Push off the walls to climb. There's no stick to hold, so getting away is up to your own two arms.</p>
           <h3 class="s">Stay off the menu</h3>
-          <p>Steal meat and feed the grinder without waking up whatever runs this place. If it grabs you, it can rip your arms off.</p>
+          <p>Chubs Grubs used to be a pizza place. The doors get boarded up behind you, and the old stars of the show are still on shift. If one grabs you, it can rip your arms off.</p>
           <h3 class="s">Bring your friends</h3>
           <p>Up to 10 players in a room, with voice. Type the same code as your friends for a private room, or leave it empty and play with anyone.</p>
         </div>
         <div class="shots">
-          <figure><img src="images/boiler.jpg" width="1600" height="900" loading="lazy" alt="Grub crawling through the boiler room"><figcaption>The factory, boiler room</figcaption></figure>
-          <figure><img src="images/cold.jpg" width="1600" height="900" loading="lazy" alt="A monster between hanging meat in a teal cold room"><figcaption>The school, cold room</figcaption></figure>
-          <figure><img src="images/office.jpg" width="1600" height="900" loading="lazy" alt="Blackout standing in a yellow office"><figcaption>The backrooms, lost office</figcaption></figure>
+          <figure><img src="images/chub.jpg" width="1600" height="900" loading="lazy" alt="Chub, a broken pizza cook machine, behind a party table"><figcaption>Chubs Grubs, party room</figcaption></figure>
+          <figure><img src="images/cold.jpg" width="1600" height="900" loading="lazy" alt="Gulper between hanging meat in a green cold room"><figcaption>The school, cold room</figcaption></figure>
+          <figure><img src="images/cellar.jpg" width="1600" height="900" loading="lazy" alt="Blackout reaching out in a dark cellar"><figcaption>The Cellar</figcaption></figure>
         </div>
       </div>
     </div>
@@ -77,8 +77,9 @@
       </div>
     </div>
     <ul class="hooks" id="hooks" tabindex="0" aria-label="The monsters">
-      <li><img src="images/grub.webp" width="540" height="630" loading="lazy" alt="A pale crawling monster whose whole face is a round mouth of teeth"><div><h3 class="s">Grub</h3><p>Runs the factory. He's blind, so he hunts by sound, and your microphone is on.</p></div></li>
-      <li><img src="images/butcher.webp" width="540" height="630" loading="lazy" alt="A bloody monkey monster with glowing eyes and a knife"><div><h3 class="s">The Butcher</h3><p>Being quiet won't help here. This one can see you, and he brought a knife.</p></div></li>
+      <li><img src="images/chub.webp" width="540" height="630" loading="lazy" alt="A rusty cook machine with a chef hat and an oven for a belly"><div><h3 class="s">Chub</h3><p>Still cooks at Chubs Grubs. He's blind, so he hunts by sound, and your microphone is on.</p></div></li>
+      <li><img src="images/slice.webp" width="540" height="630" loading="lazy" alt="A monkey machine in a striped vest with a pizza cutter for a hand"><div><h3 class="s">Slice</h3><p>Being quiet won't help here. This one can see you, and he brought the pizza cutter.</p></div></li>
+      <li><img src="images/cheddar.webp" width="540" height="630" loading="lazy" alt="A mouse machine whose head sits on a long spring"><div><h3 class="s">Cheddar</h3><p>Comes closer whenever nobody's looking at him.</p></div></li>
       <li><img src="images/nailhead.webp" width="540" height="630" loading="lazy" alt="A red monster with nails sticking out of his head"><div><h3 class="s">Nailhead</h3><p>Launches himself wherever he looks. Don't be there.</p></div></li>
       <li><img src="images/splitface.webp" width="540" height="630" loading="lazy" alt="A thin monster with a head split open from top to bottom"><div><h3 class="s">Splitface</h3><p>Throws a meat hook on a chain and reels someone in.</p></div></li>
       <li><img src="images/gulper.webp" width="540" height="630" loading="lazy" alt="A wide toad-like monster with a mouth full of teeth"><div><h3 class="s">Gulper</h3><p>Smells everyone near him, even behind a wall.</p></div></li>
@@ -89,14 +90,25 @@
     </ul>
   </section>
 
+  <section class="dark" id="dark">
+    <div class="stay">
+      <div class="scene" aria-hidden="true"><img src="images/dark-room.webp" width="2400" height="1350" fetchpriority="low" alt=""><div class="look"></div></div>
+      <div class="tell">
+        <h2 class="s">In The Dark</h2>
+        <p>A kid got lost in the old playplace. Find it and carry it back before the time runs out.</p>
+        <p>You're not the only one looking. It hears you, it crawls through the tubes, and its eyes never leave you.</p>
+      </div>
+    </div>
+  </section>
+
   <section id="modes">
     <div class="wrap">
-      <h2 class="s mid">Four doors</h2>
+      <h2 class="s mid">Five ways to die</h2>
       <div class="set">
         <article>
-          <div class="door"><img src="images/dock.jpg" width="1600" height="900" loading="lazy" alt="The Butcher in the loading dock" style="object-position:47% 50%">
+          <div class="door"><img src="images/slice.jpg" width="1600" height="900" loading="lazy" alt="Slice standing at the end of a table" style="object-position:50% 50%">
             <h3 class="s">Regular</h3></div>
-          <p>Steal meat, feed the grinder, stay quiet. Grub listens and the Butcher looks.</p>
+          <p>Get out of Chubs Grubs alive. Find the key, find the right exit, and feed the oven some meat on the way.</p>
         </article>
         <article>
           <div class="door"><img src="images/kitchen.jpg" width="1600" height="900" loading="lazy" alt="Gulper reaching out in the school kitchen" style="object-position:52% 50%">
@@ -104,14 +116,19 @@
           <p>Hide, or do the hunting. Seven monsters, three maps, and Infection, 1 Monster, 2 Monsters or Shapeshift.</p>
         </article>
         <article>
-          <div class="door"><img src="images/dont-splash.jpg" width="1600" height="900" loading="lazy" alt="The Maggot swimming between floating pallets" style="object-position:50% 50%">
+          <div class="door"><img src="images/dont-splash.jpg" width="1600" height="900" loading="lazy" alt="The Maggot swimming in green brine" style="object-position:50% 50%">
             <h3 class="s">Don't Splash</h3></div>
           <p>Seven rounds on sinking pallets while the brine rises. The Maggot swims underneath.</p>
         </article>
         <article>
-          <div class="door"><img src="images/press.jpg" width="1600" height="900" loading="lazy" alt="A monkey sitting under a huge press" style="object-position:48% 50%">
+          <div class="door"><img src="images/zapper.jpg" width="1600" height="900" loading="lazy" alt="A monkey between two zapper coils" style="object-position:50% 50%">
             <h3 class="s">Sandbox</h3></div>
           <p>A saw, a press, a zapper, TNT, a PvP zone and monkeys to throw around.</p>
+        </article>
+        <article>
+          <div class="door"><img src="images/tube.jpg" width="1600" height="900" loading="lazy" alt="Something with big round eyes at the end of a playground tube" style="object-position:50% 50%">
+            <h3 class="s">In The Dark</h3></div>
+          <p>Crawl through the tubes of an old playplace and bring the lost kid home.</p>
         </article>
       </div>
     </div>
@@ -122,15 +139,15 @@
       <h2 class="s mid">Pictures</h2>
       <div class="grid" id="grid">
         <button type="button" class="big"><img src="images/poster.jpg" width="1600" height="900" loading="lazy" alt="GRUB poster: a monkey jumping for a meat hook above a mouth full of teeth"><span>The poster</span></button>
-        <button type="button"><img src="images/theatre.jpg" width="1600" height="900" loading="lazy" alt="Gulper on the school stage"><span>School theatre</span></button>
-        <button type="button"><img src="images/zapper.jpg" width="1600" height="900" loading="lazy" alt="A purple monkey between two zapper coils"><span>Sandbox zapper</span></button>
-        <button type="button"><img src="images/pools.jpg" width="1600" height="900" loading="lazy" alt="Blackout holding on to a tiled pillar"><span>Backrooms pools</span></button>
-        <button type="button"><img src="images/boiler.jpg" width="1600" height="900" loading="lazy" alt="Grub in the boiler room"><span>Factory boiler room</span></button>
-        <button type="button"><img src="images/cold.jpg" width="1600" height="900" loading="lazy" alt="Gulper between hanging meat"><span>School cold room</span></button>
-        <button type="button"><img src="images/saw.jpg" width="1600" height="900" loading="lazy" alt="A blue monkey sitting in front of a big saw"><span>Sandbox saw</span></button>
-        <button type="button"><img src="images/dock.jpg" width="1600" height="900" loading="lazy" alt="The Butcher next to a yellow container"><span>Factory loading dock</span></button>
-        <button type="button"><img src="images/office.jpg" width="1600" height="900" loading="lazy" alt="Blackout in a yellow office"><span>Backrooms lost office</span></button>
-        <button type="button"><img src="images/playroom.jpg" width="1600" height="900" loading="lazy" alt="Monkeys hanging out in the lobby playroom"><span>Lobby playroom</span></button>
+        <button type="button"><img src="images/stage.jpg" width="1600" height="900" loading="lazy" alt="Slice, Chub and Cheddar on a red stage"><span>Chubs Grubs stage</span></button>
+        <button type="button"><img src="images/playplace.jpg" width="1600" height="900" loading="lazy" alt="Rotjaw in front of a dirty indoor playground"><span>Playplace</span></button>
+        <button type="button"><img src="images/elevator.jpg" width="1600" height="900" loading="lazy" alt="An old green tube screen in a rusty elevator, loading the next map"><span>The elevator</span></button>
+        <button type="button"><img src="images/cheddar-room.jpg" width="1600" height="900" loading="lazy" alt="Cheddar standing next to a party table"><span>Chubs Grubs party room</span></button>
+        <button type="button"><img src="images/kitchen.jpg" width="1600" height="900" loading="lazy" alt="Gulper in the school kitchen"><span>School kitchen</span></button>
+        <button type="button"><img src="images/press.jpg" width="1600" height="900" loading="lazy" alt="A monkey sitting under a huge press"><span>Sandbox press</span></button>
+        <button type="button"><img src="images/cellar.jpg" width="1600" height="900" loading="lazy" alt="Blackout in the cellar"><span>The Cellar</span></button>
+        <button type="button"><img src="images/dont-splash.jpg" width="1600" height="900" loading="lazy" alt="The Maggot in the brine"><span>Don't Splash</span></button>
+        <button type="button"><img src="images/playroom.jpg" width="1600" height="900" loading="lazy" alt="Monkeys hanging out in the lobby"><span>Lobby</span></button>
       </div>
     </div>
   </section>
@@ -142,7 +159,7 @@
         <div><dt class="s">What can I play it on?</dt><dd>Meta Quest.</dd></div>
         <div><dt class="s">When does it come out?</dt><dd>We haven't said yet. Wishlist it on Quest or join the Discord and you'll hear about it.</dd></div>
         <div><dt class="s">How many people can play?</dt><dd>Up to 10 in a room. Share a room code to keep it to your friends.</dd></div>
-        <div><dt class="s">Can the monsters really hear me?</dt><dd>Yes. Grub is blind and hunts by sound, and that includes your voice. We don't record or save it.</dd></div>
+        <div><dt class="s">Can the monsters really hear me?</dt><dd>Yes. Chub is blind and hunts by sound, and that includes your voice. We don't record or save it.</dd></div>
         <div><dt class="s">How bloody is it?</dt><dd>Very. Arms, heads and faces come off. It's for ages 17 and up.</dd></div>
       </dl>
     </div>
@@ -173,7 +190,7 @@
   <div><button type="button" class="s paint dark" data-go="-1">Back</button><button type="button" class="s paint dark" data-go="1">Next</button><button type="button" class="s paint dark" data-go="0">Close</button></div>
 </dialog>
 
-<script src="letters.js?v=5"></script>
-<script src="site.js?v=5"></script>
+<script src="letters.js?v=6"></script>
+<script src="site.js?v=6"></script>
 </body>
 </html>
